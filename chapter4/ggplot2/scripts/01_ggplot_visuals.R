@@ -90,8 +90,6 @@ fig2_4 <- ggplot(hourly_wide, aes(x = mean_rssi)) +
   ) +
   base_theme
 
-ggsave(file.path(OUTPUT_DIR, "fig2_4_rssi_distribution.png"), fig2_4, width = 9, height = 5.5, dpi = 220)
-
 temp_breaks <- quantile(hourly_wide$temp, probs = seq(0, 1, 0.25), na.rm = TRUE)
 hourly_wide <- hourly_wide %>%
   mutate(temp_group = cut(
@@ -112,7 +110,14 @@ fig2_5 <- ggplot(hourly_wide, aes(x = temp_group, y = mean_rssi, fill = temp_gro
   ) +
   base_theme
 
-ggsave(file.path(OUTPUT_DIR, "fig2_5_temp_group_boxplot.png"), fig2_5, width = 9, height = 5.5, dpi = 220)
+png(file.path(OUTPUT_DIR, "fig2_2_distribution_overview.png"), width = 2200, height = 1800, res = 220)
+grid::grid.newpage()
+grid::pushViewport(grid::viewport(layout = grid::grid.layout(nrow = 2, ncol = 1)))
+print(fig2_4 + labs(title = "2.2a. Распределение среднего RSSI сети"),
+      vp = grid::viewport(layout.pos.row = 1, layout.pos.col = 1))
+print(fig2_5 + labs(title = "2.2b. RSSI по температурным квартилям"),
+      vp = grid::viewport(layout.pos.row = 2, layout.pos.col = 1))
+dev.off()
 
 fig4_2 <- ggplot(hourly_wide, aes(x = temp, y = mean_rssi)) +
   geom_point(alpha = 0.45, size = 1.3) +

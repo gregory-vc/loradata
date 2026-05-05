@@ -49,8 +49,7 @@ chapter4-tables:
 chapter4-copy-figures: chapter4-figures chapter4-tables
 	mkdir -p figures figures/tables
 	cp chapter4/ggplot2/output/fig4_1_timeseries.png figures/fig4_1_timeseries.png
-	cp chapter4/ggplot2/output/fig2_4_rssi_distribution.png figures/fig2_4_rssi_distribution.png
-	cp chapter4/ggplot2/output/fig2_5_temp_group_boxplot.png figures/fig2_5_temp_group_boxplot.png
+	cp chapter4/ggplot2/output/fig2_2_distribution_overview.png figures/fig2_2_distribution_overview.png
 	cp chapter4/ggplot2/output/fig4_2_temp_scatter.png figures/fig4_2_temp_scatter.png
 	cp chapter4/ggplot2/output/fig4_3_correlation_heatmap.png figures/fig4_3_correlation_heatmap.png
 	cp chapter4/ggplot2/output/fig4_1_r_visuals_composite.png figures/fig4_1_r_visuals_composite.png
